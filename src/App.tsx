@@ -32,6 +32,16 @@ interface Artist {
   count: number
 }
 
+// From public/artists.json, made by scripts/fetchArtistImages.js
+interface ArtistPhoto {
+  image: string
+  credit: {
+    author: string
+    license: string
+    source: string
+  }
+}
+
 const ALL_SONGS_HUE = 141
 const SEARCH_HUE = 220
 
@@ -184,6 +194,7 @@ function App() {
   const [playingArtist, setPlayingArtist] = useState<string | null>(null)
   const [nowPlayingOpen, setNowPlayingOpen] = useState(false)
   const [toast, setToast] = useState<string | null>(null)
+  const [artistPhotos, setArtistPhotos] = useState<Record<string, ArtistPhoto>>({})
 
   const audioRef = useRef<HTMLAudioElement>(null)
   const mainRef = useRef<HTMLElement>(null)
@@ -241,6 +252,18 @@ function App() {
       })
       .catch(() => setSongs([]))
       .finally(() => setLoaded(true))
+
+    // Optional: without it, artists show their initials
+    fetch(`${baseUrl}artists.json`)
+      .then((res) => res.json())
+      .then((data: Record<string, ArtistPhoto>) => {
+        const photos: Record<string, ArtistPhoto> = {}
+        for (const [name, photo] of Object.entries(data)) {
+          photos[name] = { ...photo, image: `${baseUrl}${photo.image}` }
+        }
+        setArtistPhotos(photos)
+      })
+      .catch(() => setArtistPhotos({}))
   }, [])
 
   // Start playback whenever we should be playing (new song, or resumed)
@@ -578,6 +601,7 @@ function App() {
   const currentHue = currentSong ? songHue(currentSong) : ALL_SONGS_HUE
   const viewHue = isSearching ? SEARCH_HUE : viewArtist ? hueFor(viewArtist) : ALL_SONGS_HUE
   const viewTitle = viewArtist ?? 'All Songs'
+  const viewPhoto = viewArtist ? artistPhotos[viewArtist] : undefined
 
   return (
     <>
@@ -632,7 +656,7 @@ function App() {
                     className={`library-item${viewArtist === artist.name && !isSearching ? ' active' : ''}${playingArtist === artist.name ? ' playing' : ''}`}
                     onClick={() => openView(artist.name)}
                   >
-                    <Cover hue={hueFor(artist.name)} round>
+                    <Cover hue={hueFor(artist.name)} round images={[artistPhotos[artist.name]?.image]}>
                       <span className="cover-initials">{initialsFor(artist.name)}</span>
                     </Cover>
                     <span className="library-text">
@@ -659,16 +683,20 @@ function App() {
                   >
                     All Songs
                   </button>
-                  {artists.map((artist) => (
-                    <button
-                      type="button"
-                      key={artist.name}
-                      className={`chip${viewArtist === artist.name ? ' active' : ''}`}
-                      onClick={() => openView(artist.name)}
-                    >
-                      {artist.name}
-                    </button>
-                  ))}
+                  {artists.map((artist) => {
+                    const photo = artistPhotos[artist.name]
+                    return (
+                      <button
+                        type="button"
+                        key={artist.name}
+                        className={`chip${viewArtist === artist.name ? ' active' : ''}${photo ? ' has-photo' : ''}`}
+                        onClick={() => openView(artist.name)}
+                      >
+                        {photo && <img className="chip-photo" src={photo.image} alt="" loading="lazy" />}
+                        {artist.name}
+                      </button>
+                    )
+                  })}
                 </nav>
               )}
 
@@ -682,7 +710,7 @@ function App() {
               ) : (
                 <header className="hero">
                   {viewArtist ? (
-                    <Cover hue={viewHue} round className="cover-hero">
+                    <Cover hue={viewHue} round images={[viewPhoto?.image]} className="cover-hero">
                       <span className="cover-initials">{initialsFor(viewArtist)}</span>
                     </Cover>
                   ) : (
@@ -694,6 +722,11 @@ function App() {
                     <p>
                       <strong>Paatify</strong> · {songCount(viewIndices.length)}
                     </p>
+                    {viewPhoto && (
+                      <a className="photo-credit" href={viewPhoto.credit.source} target="_blank" rel="noopener noreferrer">
+                        Photo: {viewPhoto.credit.author} · {viewPhoto.credit.license} · Wikimedia Commons
+                      </a>
+                    )}
                   </div>
                 </header>
               )}

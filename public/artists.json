@@ -1,0 +1,83 @@
+{
+  "Ilaiyaraaja": {
+    "image": "artists/ilaiyaraaja.jpg",
+    "file": "Ilaiyaraaja BHung.jpg",
+    "credit": {
+      "author": "Bollywood Hungama",
+      "license": "CC BY 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Ilaiyaraaja_BHung.jpg"
+    }
+  },
+  "K.J. Yesudas": {
+    "image": "artists/k-j-yesudas.jpg",
+    "file": "Kj-yesudas-indian-playback-singer-2011.jpg",
+    "credit": {
+      "author": "Rakesh Konni - രാകേഷ് കോന്നി",
+      "license": "CC BY-SA 2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Kj-yesudas-indian-playback-singer-2011.jpg"
+    }
+  },
+  "K.S. Chitra": {
+    "image": "artists/k-s-chitra.jpg",
+    "file": "K S Chithra.jpg",
+    "credit": {
+      "author": "Aneezone at ml.wikipedia",
+      "license": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:K_S_Chithra.jpg"
+    }
+  },
+  "Kamal Haasan": {
+    "image": "artists/kamal-haasan.jpg",
+    "file": "Kamal at 61st FF (cropped).jpg",
+    "credit": {
+      "author": "Bollywood Hungama",
+      "license": "CC BY 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Kamal_at_61st_FF_(cropped).jpg"
+    }
+  },
+  "Mano": {
+    "image": "artists/mano.jpg",
+    "file": "Playback singer Mano.JPG",
+    "credit": {
+      "author": "subhadra devan",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Playback_singer_Mano.JPG"
+    }
+  },
+  "P. Susheela": {
+    "image": "artists/p-susheela.jpg",
+    "file": "With P Susheela (cropped).jpg",
+    "credit": {
+      "author": "Kris Iyer",
+      "license": "CC0",
+      "source": "https://commons.wikimedia.org/wiki/File:With_P_Susheela_(cropped).jpg"
+    }
+  },
+  "S. Janaki": {
+    "image": "artists/s-janaki.jpg",
+    "file": "S Janaki in Pune, India 2007.JPG",
+    "credit": {
+      "author": "Rishabh Tatiraju",
+      "license": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:S_Janaki_in_Pune,_India_2007.JPG"
+    }
+  },
+  "S.P. Balasubrahmanyam": {
+    "image": "artists/s-p-balasubrahmanyam.jpg",
+    "file": "S. P. Balasubrahmanyam.jpg",
+    "credit": {
+      "author": "Robertbrnstn",
+      "license": "CC0",
+      "source": "https://commons.wikimedia.org/wiki/File:S._P._Balasubrahmanyam.jpg"
+    }
+  },
+  "T.M. Sounderarajan": {
+    "image": "artists/t-m-sounderarajan.jpg",
+    "file": "TM Soundararajan 2016 stamp of India.jpg",
+    "credit": {
+      "author": "India Post, Government of India",
+      "license": "GODL-India",
+      "source": "https://commons.wikimedia.org/wiki/File:TM_Soundararajan_2016_stamp_of_India.jpg"
+    }
+  }
+}

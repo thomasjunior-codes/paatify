@@ -6,6 +6,7 @@
   "scripts": {
     "generate-songs": "node scripts/generateSongList.js && node scripts/extractCovers.js",
     "generate-covers": "node scripts/extractCovers.js",
+    "fetch-artist-images": "node scripts/fetchArtistImages.js",
     "watch-songs": "node scripts/watchSongs.js",
     "predev": "npm run generate-songs",
     "dev": "concurrently \"npm run watch-songs\" \"vite\"",

@@ -75,6 +75,7 @@ Open your browser and navigate to `http://localhost:5173` to view Paatify.
 | `npm run dev` | Start development server with auto-generation and file watching |
 | `npm run generate-songs` | Scan `public` folder, update `songs.json` and extract album art |
 | `npm run generate-covers` | Only re-extract album art into `public/covers` |
+| `npm run fetch-artist-images` | Download artist photos from Wikimedia Commons into `public/artists` |
 | `npm run watch-songs` | Watch for file changes in `public` folder and regenerate `songs.json` |
 | `npm run build` | Build for production |
 | `npm run preview` | Preview production build locally |
@@ -101,6 +102,8 @@ Paatify/
 ├── public/                 # Music folder (add MP3 files here)
 │   ├── songs.json         # Generated playlist (hand-edited titles/artists are kept)
 │   ├── covers/            # Album art extracted from the audio files
+│   ├── artists/           # Artist photos from Wikimedia Commons
+│   ├── artists.json       # Artist photo paths and credits
 │   └── [your music files]
 ├── src/
 │   ├── App.tsx            # Main player component
@@ -111,6 +114,7 @@ Paatify/
 ├── scripts/
 │   ├── generateSongList.js    # Scans public folder and generates songs.json
 │   ├── extractCovers.js       # Extracts embedded album art into public/covers
+│   ├── fetchArtistImages.js   # Downloads artist photos and their credits
 │   ├── watchSongs.js          # Watches for file changes
 │   └── cleanFileNames.js      # Optional: remove website traces from filenames
 ├── package.json
@@ -131,7 +135,9 @@ Paatify/
 
 4. **Album Art**: `scripts/extractCovers.js` reads the cover embedded in each MP3, resizes it to 400×400 and saves it in `public/covers`. Download sites often embed their own logo instead of the film's cover; those are skipped (see `SITE_LOGOS` in the script) and the app shows a coloured tile instead.
 
-5. **Music Playback**: The app loads songs from `songs.json` and streams them from the `public` folder
+5. **Artist Photos**: `scripts/fetchArtistImages.js` looks up each artist's Wikidata entry (listed in `ARTISTS` in the script) and downloads its photo from Wikimedia Commons, where every image is freely licensed. The author and licence are saved in `public/artists.json` and credited on the artist's page. Artists without a photo show their initials. Run `npm run fetch-artist-images` after adding a new artist to `ARTISTS`.
+
+6. **Music Playback**: The app loads songs from `songs.json` and streams them from the `public` folder
 
 ## Adding Your Own Music
 

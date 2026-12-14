@@ -495,6 +495,21 @@
   font-weight: 700;
 }
 
+.photo-credit {
+  max-width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 11px;
+  text-decoration: none;
+}
+
+.photo-credit:hover {
+  color: var(--text);
+  text-decoration: underline;
+}
+
 .search-header {
   padding: 32px 24px 16px;
   background: linear-gradient(180deg, hsl(var(--hue) 35% 24%), transparent);
@@ -1106,7 +1121,10 @@
   }
 
   .chip {
+    display: inline-flex;
     flex: none;
+    align-items: center;
+    gap: 8px;
     height: 32px;
     padding: 0 14px;
     border: 0;
@@ -1114,6 +1132,17 @@
     background: var(--elevated-hover);
     font-size: 14px;
     white-space: nowrap;
+  }
+
+  .chip.has-photo {
+    padding-left: 4px;
+  }
+
+  .chip-photo {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    object-fit: cover;
   }
 
   .chip.active {
